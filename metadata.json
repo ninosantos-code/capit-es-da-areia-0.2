@@ -1,0 +1,5 @@
+{
+  "name": "My Notes Database",
+  "description": "A simple database application to store and manage personal notes using Firebase.",
+  "requestFramePermissions": []
+}

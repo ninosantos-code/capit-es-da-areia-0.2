@@ -1,0 +1,66 @@
+{
+  "entities": {
+    "Comment": {
+      "title": "Comment",
+      "description": "A user testimonial or comment.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name of the user."
+        },
+        "text": {
+          "type": "string",
+          "description": "The comment text."
+        },
+        "rating": {
+          "type": "number",
+          "description": "The rating given by the user (1-5)."
+        },
+        "status": {
+          "type": "string",
+          "description": "Status of the comment (e.g., 'pending', 'approved')."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The time the comment was created."
+        }
+      },
+      "required": ["name", "text", "rating", "status", "createdAt"]
+    },
+    "Reservation": {
+      "title": "Reservation",
+      "description": "A tour reservation request.",
+      "type": "object",
+      "properties": {
+        "nome": { "type": "string" },
+        "idade": { "type": "string" },
+        "quantidadePessoas": { "type": "string" },
+        "temCrianca": { "type": "string" },
+        "dataChegada": { "type": "string" },
+        "passeioDesejado": { "type": "string" },
+        "problemasSaude": { "type": "string" },
+        "fobias": { "type": "string" },
+        "medicamentos": { "type": "string" },
+        "observacoes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["nome", "idade", "quantidadePessoas", "temCrianca", "dataChegada", "passeioDesejado", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/comments/{commentId}": {
+      "schema": {
+        "$ref": "#/entities/Comment"
+      },
+      "description": "Stores user comments."
+    },
+    "/reservations/{reservationId}": {
+      "schema": {
+        "$ref": "#/entities/Reservation"
+      },
+      "description": "Stores reservation requests."
+    }
+  }
+}
